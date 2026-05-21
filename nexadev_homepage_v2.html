@@ -1,0 +1,348 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .nd-root { font-family: 'Syne', sans-serif; background: #080c14; color: #e8eaf2; overflow-x: hidden; }
+  .nd-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 0.5px solid rgba(99,119,255,0.2); background: rgba(8,12,20,0.95); position: sticky; top: 0; z-index: 10; }
+  .nd-logo { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; color: #7c8fff; letter-spacing: 0.05em; }
+  .nd-logo span { color: #e8eaf2; }
+  .nd-nav-links { display: flex; gap: 28px; list-style: none; }
+  .nd-nav-links a { font-size: 13px; color: #8a90aa; text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nd-nav-links a:hover { color: #e8eaf2; }
+  .nd-nav-cta { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; background: transparent; border: 1px solid #7c8fff; color: #7c8fff; padding: 8px 18px; border-radius: 4px; cursor: pointer; letter-spacing: 0.06em; transition: background 0.2s, color 0.2s; }
+  .nd-nav-cta:hover { background: #7c8fff; color: #080c14; }
+  .nd-hero { padding: 72px 32px 64px; position: relative; overflow: hidden; }
+  .nd-hero-bg { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(99,119,255,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(160,80,255,0.06) 0%, transparent 60%); }
+  .nd-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; max-width: 900px; }
+  .nd-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'Space Mono', monospace; font-size: 11px; color: #7c8fff; background: rgba(124,143,255,0.1); border: 0.5px solid rgba(124,143,255,0.3); padding: 5px 12px; border-radius: 20px; margin-bottom: 20px; letter-spacing: 0.08em; }
+  .nd-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: #7c8fff; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .nd-hero h1 { font-size: 38px; font-weight: 800; line-height: 1.15; color: #f0f2ff; margin-bottom: 16px; }
+  .nd-hero h1 em { font-style: normal; color: #7c8fff; }
+  .nd-hero p { font-size: 15px; color: #8a90aa; line-height: 1.7; margin-bottom: 28px; }
+  .nd-hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .nd-btn-primary { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; background: #7c8fff; color: #080c14; border: none; padding: 12px 22px; border-radius: 4px; cursor: pointer; letter-spacing: 0.06em; transition: opacity 0.2s; }
+  .nd-btn-primary:hover { opacity: 0.85; }
+  .nd-btn-ghost { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; background: transparent; color: #e8eaf2; border: 0.5px solid rgba(232,234,242,0.25); padding: 12px 22px; border-radius: 4px; cursor: pointer; letter-spacing: 0.06em; transition: border-color 0.2s; }
+  .nd-btn-ghost:hover { border-color: #e8eaf2; }
+  .nd-code-card { background: #0d1120; border: 0.5px solid rgba(99,119,255,0.2); border-radius: 10px; overflow: hidden; }
+  .nd-code-topbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #10141e; border-bottom: 0.5px solid rgba(99,119,255,0.15); }
+  .nd-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .nd-code-body { padding: 18px 20px; font-family: 'Space Mono', monospace; font-size: 12px; line-height: 1.9; }
+  .nd-c-key { color: #7c8fff; }
+  .nd-c-str { color: #a0e77a; }
+  .nd-c-fn  { color: #f7c97a; }
+  .nd-c-muted { color: #4a5068; }
+  .nd-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(99,119,255,0.12); border: 0.5px solid rgba(99,119,255,0.12); border-radius: 10px; overflow: hidden; margin: 0 32px 64px; }
+  .nd-stat { background: #080c14; padding: 24px; text-align: center; }
+  .nd-stat-num { font-size: 28px; font-weight: 800; color: #7c8fff; font-family: 'Space Mono', monospace; }
+  .nd-stat-label { font-size: 12px; color: #8a90aa; margin-top: 4px; letter-spacing: 0.04em; }
+  .nd-section { padding: 0 32px 64px; }
+  .nd-section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
+  .nd-section-title { font-size: 20px; font-weight: 700; color: #f0f2ff; }
+  .nd-section-sub { font-family: 'Space Mono', monospace; font-size: 11px; color: #4a5068; letter-spacing: 0.06em; }
+  .nd-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .nd-service-card { background: #0d1120; border: 0.5px solid rgba(99,119,255,0.14); border-radius: 10px; padding: 22px 20px; transition: border-color 0.2s; }
+  .nd-service-card:hover { border-color: rgba(124,143,255,0.45); }
+  .nd-service-icon { width: 36px; height: 36px; background: rgba(124,143,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 14px; color: #7c8fff; }
+  .nd-service-name { font-size: 14px; font-weight: 600; color: #e8eaf2; margin-bottom: 6px; }
+  .nd-service-desc { font-size: 12px; color: #5c6280; line-height: 1.6; }
+  .nd-pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .nd-price-card { background: #0d1120; border: 0.5px solid rgba(99,119,255,0.14); border-radius: 10px; padding: 24px 20px; position: relative; }
+  .nd-price-card.featured { border-color: rgba(124,143,255,0.5); background: #0f1428; }
+  .nd-price-badge { position: absolute; top: -1px; right: 16px; font-family: 'Space Mono', monospace; font-size: 10px; color: #7c8fff; background: rgba(124,143,255,0.15); border: 0.5px solid rgba(124,143,255,0.4); padding: 3px 10px; border-radius: 0 0 6px 6px; letter-spacing: 0.06em; }
+  .nd-price-name { font-size: 13px; color: #8a90aa; margin-bottom: 6px; letter-spacing: 0.04em; }
+  .nd-price-amount { font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; color: #f0f2ff; margin-bottom: 4px; }
+  .nd-price-starts { font-size: 11px; color: #4a5068; margin-bottom: 18px; }
+  .nd-price-features { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #6a7090; }
+  .nd-price-features li::before { content: '→ '; color: #7c8fff; font-family: 'Space Mono', monospace; }
+  .nd-stack-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nd-stack-pill { font-family: 'Space Mono', monospace; font-size: 11px; background: #0d1120; border: 0.5px solid rgba(99,119,255,0.2); color: #8a90aa; padding: 6px 14px; border-radius: 20px; letter-spacing: 0.04em; }
+
+  /* FOUNDER SECTION */
+  .nd-founder-card {
+    background: #0d1120;
+    border: 0.5px solid rgba(124,143,255,0.25);
+    border-radius: 14px;
+    padding: 36px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .nd-founder-glow {
+    position: absolute; left: -30px; top: -30px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(124,143,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .nd-founder-avatar {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, #1a1f35 0%, #0d1120 100%);
+    border: 2px solid rgba(124,143,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative;
+  }
+  .nd-founder-initials {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px; font-weight: 700;
+    color: #7c8fff;
+    letter-spacing: 0.02em;
+  }
+  .nd-founder-online {
+    position: absolute; bottom: 4px; right: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #5de87a;
+    border: 2px solid #080c14;
+  }
+  .nd-founder-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: #7c8fff;
+    background: rgba(124,143,255,0.1);
+    border: 0.5px solid rgba(124,143,255,0.3);
+    padding: 3px 12px; border-radius: 20px;
+    display: inline-block; margin-bottom: 10px;
+    letter-spacing: 0.08em;
+  }
+  .nd-founder-name {
+    font-size: 26px; font-weight: 800; color: #f0f2ff;
+    margin-bottom: 8px;
+  }
+  .nd-founder-bio {
+    font-size: 13px; color: #5c6280; line-height: 1.7;
+    margin-bottom: 16px; max-width: 480px;
+  }
+  .nd-founder-skills {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .nd-founder-skill {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: #6a70a0;
+    background: rgba(99,119,255,0.07);
+    border: 0.5px solid rgba(99,119,255,0.18);
+    padding: 4px 10px; border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .nd-cta { margin: 0 32px 48px; background: #0d1120; border: 0.5px solid rgba(124,143,255,0.25); border-radius: 14px; padding: 40px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; overflow: hidden; }
+  .nd-cta-glow { position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(124,143,255,0.12) 0%, transparent 70%); pointer-events: none; }
+  .nd-cta-title { font-size: 22px; font-weight: 800; color: #f0f2ff; margin-bottom: 6px; }
+  .nd-cta-sub { font-size: 13px; color: #5c6280; }
+  .nd-cta-btns { display: flex; gap: 10px; flex-shrink: 0; }
+  .nd-footer { padding: 20px 32px; border-top: 0.5px solid rgba(99,119,255,0.12); display: flex; align-items: center; justify-content: space-between; }
+  .nd-footer-copy { font-family: 'Space Mono', monospace; font-size: 11px; color: #3a3e52; letter-spacing: 0.04em; }
+</style>
+
+<div class="nd-root">
+
+  <nav class="nd-nav">
+    <div class="nd-logo">Nexa<span>Dev</span></div>
+    <ul class="nd-nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <button class="nd-nav-cta" onclick="sendPrompt('I want to start a project with NexaDev')">Start Project ↗</button>
+  </nav>
+
+  <section class="nd-hero">
+    <div class="nd-hero-bg"></div>
+    <div class="nd-hero-grid">
+      <div>
+        <div class="nd-tag"><span class="nd-tag-dot"></span>Open for projects — PH & remote</div>
+        <h1>Building <em>Smart Digital</em> Solutions for Modern Businesses</h1>
+        <p>Custom websites, mobile apps, and software systems designed by professional developers. From landing pages to full-scale enterprise platforms.</p>
+        <div class="nd-hero-btns">
+          <button class="nd-btn-primary" onclick="sendPrompt('Tell me about NexaDev project pricing and how to get started')">Start Project</button>
+          <button class="nd-btn-ghost" onclick="sendPrompt('Show me NexaDev portfolio projects')">View Portfolio →</button>
+        </div>
+      </div>
+      <div class="nd-code-card">
+        <div class="nd-code-topbar">
+          <div class="nd-dot" style="background:#e85d5d"></div>
+          <div class="nd-dot" style="background:#e8a95d"></div>
+          <div class="nd-dot" style="background:#5de87a"></div>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;color:#3a3e52;margin-left:auto">project.config.js</span>
+        </div>
+        <div class="nd-code-body">
+          <div><span class="nd-c-key">const</span> <span class="nd-c-fn">project</span> = {</div>
+          <div>&nbsp;&nbsp;<span class="nd-c-key">client</span>: <span class="nd-c-str">"Your Business"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="nd-c-key">type</span>: <span class="nd-c-str">"Web + Mobile"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="nd-c-key">stack</span>: [<span class="nd-c-str">"React"</span>, <span class="nd-c-str">"Node"</span>],</div>
+          <div>&nbsp;&nbsp;<span class="nd-c-key">timeline</span>: <span class="nd-c-str">"2–4 weeks"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="nd-c-key">status</span>: <span class="nd-c-str" style="color:#5de87a">"in_progress"</span></div>
+          <div>};</div>
+          <div class="nd-c-muted" style="margin-top:8px">// Ready to build yours?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="nd-stats">
+    <div class="nd-stat">
+      <div class="nd-stat-num">50+</div>
+      <div class="nd-stat-label">Projects Delivered</div>
+    </div>
+    <div class="nd-stat">
+      <div class="nd-stat-num">8+</div>
+      <div class="nd-stat-label">Industries Served</div>
+    </div>
+    <div class="nd-stat">
+      <div class="nd-stat-num">100%</div>
+      <div class="nd-stat-label">Client Satisfaction</div>
+    </div>
+  </div>
+
+  <section class="nd-section">
+    <div class="nd-section-header">
+      <div class="nd-section-title">Services</div>
+      <div class="nd-section-sub">// what we build</div>
+    </div>
+    <div class="nd-services-grid">
+      <div class="nd-service-card">
+        <div class="nd-service-icon"><i class="ti ti-world" aria-hidden="true"></i></div>
+        <div class="nd-service-name">Website Development</div>
+        <div class="nd-service-desc">Portfolio, business, e-commerce, booking systems, admin dashboards, and landing pages.</div>
+      </div>
+      <div class="nd-service-card">
+        <div class="nd-service-icon"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+        <div class="nd-service-name">Mobile App Development</div>
+        <div class="nd-service-desc">Android apps, Flutter cross-platform, QR & NFC systems, smart ID solutions.</div>
+      </div>
+      <div class="nd-service-card">
+        <div class="nd-service-icon"><i class="ti ti-terminal-2" aria-hidden="true"></i></div>
+        <div class="nd-service-name">Custom Software</div>
+        <div class="nd-service-desc">Inventory, enrollment, payroll, POS, attendance, and monitoring systems.</div>
+      </div>
+      <div class="nd-service-card">
+        <div class="nd-service-icon"><i class="ti ti-layout-dashboard" aria-hidden="true"></i></div>
+        <div class="nd-service-name">UI/UX Design</div>
+        <div class="nd-service-desc">Figma designs, mobile mockups, dashboard layouts, and responsive UI systems.</div>
+      </div>
+      <div class="nd-service-card">
+        <div class="nd-service-icon"><i class="ti ti-database" aria-hidden="true"></i></div>
+        <div class="nd-service-name">Database & Backend</div>
+        <div class="nd-service-desc">MySQL, Firebase, REST APIs, cloud hosting, and authentication systems.</div>
+      </div>
+      <div class="nd-service-card">
+        <div class="nd-service-icon"><i class="ti ti-api" aria-hidden="true"></i></div>
+        <div class="nd-service-name">API Integration</div>
+        <div class="nd-service-desc">Third-party APIs, payment gateways, webhooks, and cloud service integrations.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nd-section">
+    <div class="nd-section-header">
+      <div class="nd-section-title">Meet the Founder</div>
+      <div class="nd-section-sub">// the person behind the code</div>
+    </div>
+    <div class="nd-founder-card">
+      <div class="nd-founder-glow"></div>
+      <div class="nd-founder-avatar">
+        <span class="nd-founder-initials">KM</span>
+        <div class="nd-founder-online" title="Available for projects"></div>
+      </div>
+      <div>
+        <div class="nd-founder-role">Founder & Lead Developer</div>
+        <div class="nd-founder-name">Ken Mijay</div>
+        <div class="nd-founder-bio">The developer and visionary behind NexaDev Technologies. Ken specializes in building modern web and mobile solutions — from sleek landing pages to full-scale custom software systems — helping businesses across the Philippines and beyond go digital with confidence.</div>
+        <div class="nd-founder-skills">
+          <span class="nd-founder-skill">React.js</span>
+          <span class="nd-founder-skill">Node.js</span>
+          <span class="nd-founder-skill">Flutter</span>
+          <span class="nd-founder-skill">Laravel</span>
+          <span class="nd-founder-skill">UI/UX Design</span>
+          <span class="nd-founder-skill">MySQL</span>
+          <span class="nd-founder-skill">Firebase</span>
+          <span class="nd-founder-skill">Figma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nd-section">
+    <div class="nd-section-header">
+      <div class="nd-section-title">Pricing</div>
+      <div class="nd-section-sub">// starting rates</div>
+    </div>
+    <div class="nd-pricing-grid">
+      <div class="nd-price-card">
+        <div class="nd-price-name">Basic Website</div>
+        <div class="nd-price-amount">₱5,000</div>
+        <div class="nd-price-starts">starting price</div>
+        <ul class="nd-price-features">
+          <li>Responsive design</li>
+          <li>Up to 5 pages</li>
+          <li>Contact form</li>
+          <li>Mobile-ready</li>
+        </ul>
+      </div>
+      <div class="nd-price-card featured">
+        <div class="nd-price-badge">POPULAR</div>
+        <div class="nd-price-name">Business Website</div>
+        <div class="nd-price-amount">₱15,000</div>
+        <div class="nd-price-starts">starting price</div>
+        <ul class="nd-price-features">
+          <li>Custom UI/UX design</li>
+          <li>Admin dashboard</li>
+          <li>CMS integration</li>
+          <li>SEO setup</li>
+        </ul>
+      </div>
+      <div class="nd-price-card">
+        <div class="nd-price-name">E-commerce</div>
+        <div class="nd-price-amount">₱25,000</div>
+        <div class="nd-price-starts">starting price</div>
+        <ul class="nd-price-features">
+          <li>Product catalog</li>
+          <li>Payment gateway</li>
+          <li>Order management</li>
+          <li>Analytics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="nd-section">
+    <div class="nd-section-header">
+      <div class="nd-section-title">Tech Stack</div>
+      <div class="nd-section-sub">// tools we use</div>
+    </div>
+    <div class="nd-stack-row">
+      <span class="nd-stack-pill">React.js</span>
+      <span class="nd-stack-pill">Node.js</span>
+      <span class="nd-stack-pill">Tailwind CSS</span>
+      <span class="nd-stack-pill">Laravel</span>
+      <span class="nd-stack-pill">Flutter</span>
+      <span class="nd-stack-pill">MySQL</span>
+      <span class="nd-stack-pill">Firebase</span>
+      <span class="nd-stack-pill">MongoDB</span>
+      <span class="nd-stack-pill">Figma</span>
+      <span class="nd-stack-pill">GitHub</span>
+      <span class="nd-stack-pill">Vercel</span>
+      <span class="nd-stack-pill">DigitalOcean</span>
+    </div>
+  </section>
+
+  <div class="nd-cta">
+    <div class="nd-cta-glow"></div>
+    <div>
+      <div class="nd-cta-title">Ready to build something great?</div>
+      <div class="nd-cta-sub">Let's turn your idea into a modern digital product. Free consultation available.</div>
+    </div>
+    <div class="nd-cta-btns">
+      <button class="nd-btn-primary" onclick="sendPrompt('I want to book a free consultation with NexaDev')">Book Consultation</button>
+      <button class="nd-btn-ghost" onclick="sendPrompt('What is NexaDev contact information?')">Contact Us</button>
+    </div>
+  </div>
+
+  <footer class="nd-footer">
+    <div class="nd-footer-copy">© 2025 NexaDev Technologies · Founded by Ken Mijay · Philippines</div>
+    <div class="nd-footer-copy">Facebook · GitHub · LinkedIn</div>
+  </footer>
+
+</div>
